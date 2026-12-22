@@ -1,4 +1,4 @@
-import { IconBank, IconClock, IconDocument, IconShield } from "./Icons";
+import { IconBank, IconCheck, IconClock, IconDocument, IconPin, IconShield } from "./Icons";
 
 const badges = [
   {
@@ -7,12 +7,12 @@ const badges = [
     description: "Every project is registered under RERA for full transparency.",
   },
   {
-    icon: IconDocument,
+    icon: IconPin,
     title: "DTCP Approval",
     description: "Layouts and plots approved by the Directorate of Town and Country Planning.",
   },
   {
-    icon: IconDocument,
+    icon: IconCheck,
     title: "Building Approval",
     description: "Construction carried out with sanctioned building plans and approvals.",
   },
@@ -46,7 +46,7 @@ export default function TrustBadges() {
               <h3 className="text-[16px] font-semibold text-[#151a2d]">
                 {badge.title}
               </h3>
-              <p className="text-[14px] leading-relaxed text-[#151a2d]/65">
+              <p className="text-[15px] leading-relaxed text-[#151a2d]/75">
                 {badge.description}
               </p>
             </div>

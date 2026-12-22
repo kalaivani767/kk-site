@@ -1,45 +1,39 @@
-import Image from "next/image";
 import { IconStar } from "./Icons";
 
 type Testimonial = {
   name: string;
   location: string;
   quote: string;
-  avatar: string;
 };
 
 const testimonials: Testimonial[] = [
   {
-    name: "Rohan Mehta",
-    location: "Purchased a plot in Krishnagiri",
-    quote:
-      "From our first site visit to getting the keys, the Kalaivani team was transparent and quick to respond. No surprises, no hidden costs.",
-    avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+    name: "manoj 0805",
+    location: "Google Review",
+    quote: "Excellent response and works",
   },
   {
-    name: "Priya Nair",
-    location: "Built a home in Krishnagiri",
+    name: "Lokesh .k",
+    location: "Google Review",
     quote:
-      "We handed them our vague ideas and they turned it into a home that feels exactly like us. The interior design team especially exceeded expectations.",
-    avatar: "https://randomuser.me/api/portraits/women/68.jpg",
+      "A trustworthy and professional team that puts customer satisfaction first. Everything from site visits to legal documentation was handled efficiently and with complete clarity. Truly one of the best real estate experiences I have had.",
   },
   {
-    name: "Arvind & Sheela Rao",
-    location: "Sold their property",
+    name: "srinivaasan m",
+    location: "Google Review",
     quote:
-      "Selling felt stressful before we spoke to them. They handled valuation, paperwork, and buyers, and closed within six weeks.",
-    avatar: "https://randomuser.me/api/portraits/women/45.jpg",
+      "TRUSTED REAL-ESTATE COMPANY I AM VERY HAPPY WITH DEALING WITH THIS COMPANY. LEGALLY PLOTS SALE I AM HAPPILY DTCP APPROVED PLOTS",
   },
 ];
 
 export default function Testimonials() {
   return (
-    <section className="bg-[#151a2d] py-20 lg:py-28">
+    <section className="bg-[#151a2d] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mx-auto max-w-xl text-center">
           <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#c8974a]">
             <span className="h-px w-8 bg-[#c8974a]" />
-            TESTIMONIALS
+            CUSTOMER FEEDBACK
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-white sm:text-5xl">
@@ -59,18 +53,18 @@ export default function Testimonials() {
                     <IconStar key={i} className="h-4 w-4" />
                   ))}
                 </div>
-                <p className="mt-5 text-[15px] leading-relaxed text-white/80">
+                <p className="mt-5 text-[16px] leading-relaxed text-white/80">
                   &ldquo;{t.quote}&rdquo;
                 </p>
               </div>
 
               <div className="mt-8 flex items-center gap-3">
-                <div className="relative h-11 w-11 overflow-hidden rounded-full">
-                  <Image src={t.avatar} alt={t.name} fill className="object-cover" />
+                <div className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#c8974a] text-[16px] font-semibold text-[#151a2d]">
+                  {t.name[0].toUpperCase()}
                 </div>
                 <div>
-                  <p className="text-[14px] font-semibold text-white">{t.name}</p>
-                  <p className="text-[12px] text-white/50">{t.location}</p>
+                  <p className="text-[15px] font-semibold text-white">{t.name}</p>
+                  <p className="text-[13px] text-white/70">{t.location}</p>
                 </div>
               </div>
             </div>

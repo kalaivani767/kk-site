@@ -1,55 +1,56 @@
-import { IconApartment, IconArrowRight, IconBuilding, IconLeaf, IconUsers } from "./Icons";
+import Image from "next/image";
+import { IconArrowRight } from "./Icons";
 
 const milestones = [
   {
-    icon: IconBuilding,
-    year: "2008",
+    image: "/timeline/foundation.png",
+    year: "July 2025",
     title: "Foundation",
-    description: "Kalaivani Real Estate was founded with a vision to create quality spaces.",
+    description: "Built on trust, integrity and commitment.",
   },
   {
-    icon: IconApartment,
-    year: "2012",
+    image: "/timeline/growth.png",
+    year: "December 2025",
     title: "Growth",
-    description: "Expanded our projects portfolio and earned customer trust.",
+    description: "Empowering customers with property solutions.",
   },
   {
-    icon: IconUsers,
-    year: "2016",
+    image: "/timeline/expansion.png",
+    year: "March 2026",
     title: "Expansion",
-    description: "Entered new markets and delivered large-scale developments.",
+    description: "Connecting more people with land opportunities.",
   },
   {
-    icon: IconLeaf,
-    year: "2023+",
+    image: "/timeline/excellence.png",
+    year: "June 2026",
     title: "Excellence",
-    description: "Continuing our legacy with innovation, quality and customer satisfaction.",
+    description: "Delivering professional and customer-focused service.",
   },
 ];
 
 export default function Timeline() {
   return (
-    <section className="bg-[#f3ece0] py-20 lg:py-28">
+    <section className="bg-[#f3ece0] py-16 lg:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:px-12">
         {/* Text */}
         <div>
-          <p className="mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#c8974a]">
+          <p className="mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             OUR EXPERIENCE
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
             A Legacy of
             <br />
-            <span className="text-[#c8974a]">Excellence</span>
+            <span className="text-[#8a601e]">Excellence</span>
           </h2>
-          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-[#151a2d]/70">
+          <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-[#151a2d]/75">
             From humble beginnings to becoming a reliable real estate brand,
             our journey reflects our dedication, hard work and the trust of
             our customers.
           </p>
           <a
             href="/projects"
-            className="mt-8 inline-flex items-center gap-2 bg-[#151a2d] px-7 py-4 text-[12px] font-semibold tracking-[0.1em] text-[#c8974a] transition hover:bg-[#1f2540]"
+            className="mt-8 inline-flex items-center gap-2 bg-[#151a2d] px-7 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#c8974a] transition hover:bg-[#1f2540]"
           >
             EXPLORE OUR PROJECTS
             <IconArrowRight className="h-4 w-4" />
@@ -62,16 +63,16 @@ export default function Timeline() {
 
           {milestones.map((m) => (
             <div key={m.year} className="relative flex flex-col items-center text-center">
-              <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full border border-[#c8974a]/40 bg-[#f3ece0] text-[#c8974a]">
-                <m.icon className="h-6 w-6" />
+              <span className="relative z-10 h-16 w-24 overflow-hidden border border-[#c8974a]/40 bg-black">
+                <Image src={m.image} alt="" fill sizes="96px" className="object-contain p-1" />
               </span>
               <p className="mt-4 text-[16px] font-semibold text-[#151a2d]">
                 {m.year}
               </p>
-              <p className="text-[13px] font-medium tracking-[0.04em] text-[#c8974a]">
+              <p className="text-[14px] font-medium tracking-[0.04em] text-[#8a601e]">
                 {m.title}
               </p>
-              <p className="mt-2 max-w-[140px] text-[13px] leading-relaxed text-[#151a2d]/60">
+              <p className="mt-2 max-w-[140px] text-[14px] leading-relaxed text-[#151a2d]/75">
                 {m.description}
               </p>
             </div>

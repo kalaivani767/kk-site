@@ -25,7 +25,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#F7F5F0]/95 backdrop-blur-md border-b border-black/5">
+    <header className="sticky top-0 z-50 w-full bg-[#faf8f3]/95 backdrop-blur-md border-b border-black/5">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-6 px-6 lg:px-10 py-4">
 
         {/* Logo */}
@@ -43,10 +43,10 @@ export default function Navbar() {
             priority
           />
           <div className="leading-tight">
-            <p className="text-[15px] font-bold tracking-[0.15em] text-[#151B26]">
+            <p className="text-[15px] font-bold tracking-[0.15em] text-[#151a2d]">
               KALAIVANI
             </p>
-            <p className="text-[9px] font-semibold tracking-[0.22em] text-[#C8973E]">
+            <p className="text-[10px] font-semibold tracking-[0.22em] text-[#8a601e]">
               REAL ESTATE
             </p>
           </div>
@@ -62,13 +62,13 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 className={`
-                  group relative text-[13px] tracking-[0.12em]
+                  group relative text-[14px] tracking-[0.12em]
                   font-medium 
                   transition-colors duration-300
                   ${
                     active
-                      ? "text-[#C8973E]"
-                      : "text-[#151B26] hover:text-[#C8973E]"
+                      ? "text-[#8a601e]"
+                      : "text-[#151a2d] hover:text-[#8a601e]"
                   }
                 `}
               >
@@ -78,7 +78,7 @@ export default function Navbar() {
                 <span
                   className={`
                     absolute left-0 -bottom-0.5 h-[2px]
-                    bg-[#C8973E]
+                    bg-[#c8974a]
                     transition-all duration-300 ease-out
                     ${
                       active
@@ -97,13 +97,12 @@ export default function Navbar() {
         <Link
           href="/contact#form"
           className="
-            hidden md:inline-flex items-center gap-3
-            bg-[#151B26] text-[#C8973E]
-            text-[13px] font-medium tracking-[0.1em]
+            group hidden md:inline-flex items-center gap-3
+            bg-[#151a2d] text-[#c8974a]
+            text-[14px] font-medium tracking-[0.1em]
             px-6 py-3
-            rounded-md
             transition-all duration-300
-            hover:bg-[#0D1119]
+            hover:bg-[#1f2540]
             hover:-translate-y-[1px]
             shrink-0
           "
@@ -125,7 +124,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="lg:hidden p-2 text-[#151B26]"
+          className="lg:hidden p-2 text-[#151a2d]"
           aria-label="Toggle menu"
           aria-expanded={open}
         >
@@ -158,7 +157,7 @@ export default function Navbar() {
         className={`
           lg:hidden overflow-hidden
           border-t border-black/5
-          bg-[#F7F5F0]
+          bg-[#faf8f3]
           transition-all duration-300 ease-out
           ${
             open
@@ -178,21 +177,21 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={`
                   relative w-fit
-                  text-[13px]
+                  text-[14px]
                   tracking-[0.12em]
                   font-medium
                   transition-colors duration-300
                   ${
                     active
-                      ? "text-[#C8973E]"
-                      : "text-[#151B26]"
+                      ? "text-[#8a601e]"
+                      : "text-[#151a2d]"
                   }
                 `}
               >
                 {link.label.toUpperCase()}
 
                 {active && (
-                  <span className="absolute -bottom-2 left-0 w-full h-[1px] bg-[#C8973E]" />
+                  <span className="absolute -bottom-2 left-0 w-full h-[1px] bg-[#c8974a]" />
                 )}
               </Link>
             );
@@ -203,11 +202,11 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             className="
               inline-flex items-center justify-center gap-3
-              bg-[#151B26] text-[#C8973E]
-              text-[13px] font-medium tracking-[0.1em]
-              px-6 py-3 rounded-md mt-2
+              bg-[#151a2d] text-[#c8974a]
+              text-[14px] font-medium tracking-[0.1em]
+              px-6 py-3 mt-2
               transition-all duration-300
-              hover:bg-[#0D1119]
+              hover:bg-[#1f2540]
             "
           >
             ENQUIRE NOW

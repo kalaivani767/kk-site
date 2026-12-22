@@ -1,16 +1,15 @@
 import Image from "next/image";
-import { IconApartment, IconBuilding, IconPin, IconUsers } from "./Icons";
+import { IconBuilding, IconPin, IconUsers } from "./Icons";
 
 const stats = [
-  { icon: IconBuilding, value: "15+", label: "Years of Experience" },
-  { icon: IconApartment, value: "500+", label: "Projects Completed" },
+  { icon: IconBuilding, value: "1.5", label: "Years of Experience" },
   { icon: IconPin, value: "5+", label: "Cities Presence" },
   { icon: IconUsers, value: "5000+", label: "Happy Customers" },
 ];
 
 export default function OurJourney() {
   return (
-    <section id="story" className="bg-white py-20 lg:py-28">
+    <section id="story" className="bg-white py-16 lg:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-2 lg:gap-20 lg:px-12">
         {/* Image with decorative dot grid */}
         <div className="relative">
@@ -21,9 +20,10 @@ export default function OurJourney() {
           </div>
           <div className="relative z-10 h-[420px] w-full overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80"
-              alt="Modern living room interior"
+              src="/site/journey.jpg"
+              alt="Two people's hands over a folded paper site plan on a wooden table beside two glass tea tumblers in window light"
               fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
           </div>
@@ -31,28 +31,28 @@ export default function OurJourney() {
 
         {/* Text + stats */}
         <div>
-          <p className="mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#c8974a]">
+          <p className="mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             OUR JOURNEY
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
             Driven by Purpose.
             <br />
-            Focused on <span className="text-[#c8974a]">People.</span>
+            Focused on <span className="text-[#8a601e]">People.</span>
           </h2>
-          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-[#151a2d]/70">
+          <p className="mt-6 max-w-md text-[16px] leading-relaxed text-[#151a2d]/75">
             Founded with the vision to redefine real estate through quality
             construction and a customer-first approach, we have grown into a
             brand that delivers more than just buildings — we create
             communities and lasting relationships.
           </p>
 
-          <div className="mt-10 grid grid-cols-2 gap-y-8 sm:grid-cols-4 sm:gap-x-6">
+          <div className="mt-10 grid grid-cols-2 gap-y-8 sm:grid-cols-3 sm:gap-x-6">
             {stats.map((stat) => (
               <div key={stat.label} className="flex flex-col items-start gap-3">
                 <stat.icon className="h-7 w-7 text-[#c8974a]" />
                 <p className="font-serif text-2xl text-[#151a2d]">{stat.value}</p>
-                <p className="text-[12px] leading-snug text-[#151a2d]/60">
+                <p className="text-[13px] leading-snug text-[#151a2d]/75">
                   {stat.label}
                 </p>
               </div>

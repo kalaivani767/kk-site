@@ -1,14 +1,12 @@
 const stats = [
-  { value: "15+", label: "Years of Experience" },
-  { value: "500+", label: "Properties Delivered" },
+  { value: "1.5", label: "Years of Experience" },
   { value: "1200+", label: "Happy Clients" },
-  { value: "20+", label: "Ongoing Projects" },
 ];
 
 export default function Stats() {
   return (
     <section className="bg-[#151a2d]">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-6 py-14 sm:grid-cols-4 sm:gap-y-0 lg:px-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-10 px-6 py-14 sm:gap-y-0 lg:px-12">
         {stats.map((stat, i) => (
           <div
             key={stat.label}
@@ -19,7 +17,7 @@ export default function Stats() {
             <p className="font-serif text-4xl text-[#c8974a] sm:text-5xl">
               {stat.value}
             </p>
-            <p className="mt-2 text-[12px] font-medium tracking-[0.08em] text-white/70">
+            <p className="mt-2 text-[13px] font-medium tracking-[0.08em] text-white/80">
               {stat.label.toUpperCase()}
             </p>
           </div>

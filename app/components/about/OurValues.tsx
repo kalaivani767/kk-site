@@ -1,4 +1,4 @@
-import {  IconLeaf, IconShield, IconUsers } from "./Icons";
+import { IconCheck, IconLeaf, IconShield, IconUsers } from "./Icons";
 
 const values = [
   {
@@ -7,7 +7,7 @@ const values = [
     description: "We believe in transparent dealings and ethical practices.",
   },
   {
-    icon: IconLeaf,
+    icon: IconCheck,
     title: "Quality",
     description: "We never compromise on quality — in materials or commitments.",
   },
@@ -25,10 +25,10 @@ const values = [
 
 export default function OurValues() {
   return (
-    <section className="bg-[#faf8f3] py-20 lg:py-28">
+    <section className="bg-[#faf8f3] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mx-auto max-w-xl text-center">
-          <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#c8974a]">
+          <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             <span className="h-px w-8 bg-[#c8974a]" />
             OUR VALUES
             <span className="h-px w-8 bg-[#c8974a]" />
@@ -47,7 +47,7 @@ export default function OurValues() {
               <h3 className="mt-5 text-[16px] font-semibold text-[#151a2d]">
                 {value.title}
               </h3>
-              <p className="mt-2 max-w-[200px] text-[14px] leading-relaxed text-[#151a2d]/65">
+              <p className="mt-2 max-w-[200px] text-[15px] leading-relaxed text-[#151a2d]/75">
                 {value.description}
               </p>
             </div>

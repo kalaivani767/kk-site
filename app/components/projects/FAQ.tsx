@@ -49,10 +49,10 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="bg-[#faf8f3] py-20 lg:py-28">
+    <section id="faq" className="bg-[#faf8f3] py-16 lg:py-24">
       <div className="mx-auto max-w-3xl px-6 lg:px-12">
         <div className="text-center">
-          <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#c8974a]">
+          <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             <span className="h-px w-8 bg-[#c8974a]" />
             FAQ
             <span className="h-px w-8 bg-[#c8974a]" />
@@ -88,7 +88,7 @@ export default function FAQ() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-xl text-[14px] leading-relaxed text-[#151a2d]/70">
+                    <p className="max-w-xl text-[15px] leading-relaxed text-[#151a2d]/75">
                       {faq.answer}
                     </p>
                   </div>

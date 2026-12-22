@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import Stats from "./components/Stats";
 import FeaturedProjects from "./components/FeaturedProjects";
 import AboutUs from "./components/AboutUs";
+import Journey from "./components/Journey";
 import Process from "./components/Process";
 import Testimonials from "./components/Testimonials";
 import Location from "./components/Location";
@@ -16,6 +17,7 @@ export default function Page() {
 <Stats />
 <FeaturedProjects />
 <AboutUs />
+<Journey />
 <Process />
 <Testimonials />
 <Location />

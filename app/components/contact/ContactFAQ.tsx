@@ -50,11 +50,11 @@ export default function ContactFAQ() {
   };
 
   return (
-    <section className="bg-[#f3ece0] py-20 lg:py-28">
+    <section className="bg-[#f3ece0] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#c8974a]">
+            <p className="mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
               FAQ&apos;S
               <span className="h-px w-8 bg-[#c8974a]" />
             </p>
@@ -64,7 +64,7 @@ export default function ContactFAQ() {
           </div>
           <Link
             href="/projects#faq"
-            className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.08em] text-[#151a2d] transition hover:text-[#c8974a]"
+            className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] text-[#151a2d] transition hover:text-[#8a601e]"
           >
             VIEW ALL FAQ&apos;S
             <IconArrowRight className="h-3.5 w-3.5" />
@@ -82,7 +82,7 @@ export default function ContactFAQ() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 py-5 text-left"
                 >
-                  <span className="text-[14px] font-medium text-[#151a2d]">
+                  <span className="text-[15px] font-medium text-[#151a2d]">
                     {faq.question}
                   </span>
                   <IconPlus
@@ -97,7 +97,7 @@ export default function ContactFAQ() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="text-[13px] leading-relaxed text-[#151a2d]/65">
+                    <p className="text-[14px] leading-relaxed text-[#151a2d]/75">
                       {faq.answer}
                     </p>
                   </div>

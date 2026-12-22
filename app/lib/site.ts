@@ -2,6 +2,7 @@ export const SITE = {
   name: "KALAIVANI",
   fullName: "Kalaivani Real Estate",
   email: "kalaivanirealestate2026@gmail.com",
+  website: { display: "kalaivanigroup.com", href: "https://kalaivanigroup.com" },
   officePhone: { display: "95142-26547", tel: "+919514226547" },
   mobilePhone: { display: "97889-44550", tel: "+919788944550" },
   addressLines: [

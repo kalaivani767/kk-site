@@ -20,7 +20,7 @@ export default function AboutHero() {
 
           <span className="mt-6 block h-px w-16 bg-[#c8974a]" />
 
-          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/70">
+          <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-white/80">
             Kalaivani Real Estate is a trusted name in real estate
             development, known for delivering spaces that inspire and stand
             the test of time.
@@ -28,7 +28,7 @@ export default function AboutHero() {
 
           <a
             href="#story"
-            className="mt-8 inline-flex items-center gap-2 bg-[#c8974a] px-7 py-4 text-[13px] font-semibold tracking-[0.1em] text-white transition hover:bg-[#e8bb74]"
+            className="mt-8 inline-flex items-center gap-2 bg-[#c8974a] px-7 py-4 text-[14px] font-semibold tracking-[0.1em] text-[#151a2d] transition hover:bg-[#d9a95c]"
           >
             DISCOVER OUR STORY
             <IconArrowRight className="h-4 w-4" />
@@ -39,8 +39,8 @@ export default function AboutHero() {
       {/* Image, diagonally clipped on large screens */}
       <div className="relative h-72 w-full sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[64%] lg:[clip-path:polygon(30%_0,100%_0,100%_100%,0%_100%)]">
         <Image
-          src="/abouthero.png"
-          alt="Modern Kalaivani home with pool at dusk"
+          src="/site/about-hero.jpg"
+          alt="Quiet residential street of independent South Indian houses after rain in overcast evening light"
           fill
           priority
           className="object-cover"

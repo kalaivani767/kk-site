@@ -15,6 +15,8 @@ const quickLinks = [
   { label: "Projects", href: "/projects" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
+  { label: "Membership Corner", href: "/contact#membership" },
+  { label: "Investor Corner", href: "/contact#investor" },
 ];
 
 const socials = [
@@ -34,7 +36,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#10131f]">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.8fr_1fr_1.25fr]">
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-3">
@@ -46,17 +48,17 @@ export default function Footer() {
                 className="h-11 w-11 object-contain"
               />
               <div className="leading-tight">
-                <p className="text-[14px] font-semibold tracking-[0.16em] text-white">
+                <p className="text-[15px] font-semibold tracking-[0.16em] text-white">
                   KALAIVANI
                 </p>
-                <p className="text-[9px] tracking-[0.2em] text-white/50">
+                <p className="text-[10px] tracking-[0.2em] text-white/70">
                   REAL ESTATE
                 </p>
               </div>
             </Link>
-            <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-white/50">
+            <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/70">
               Building trust and creating value through end-to-end real
-              estate solutions for over 15 years.
+              estate solutions for over 1.5 years.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {socials.map(({ label, Icon, href }) => (
@@ -66,7 +68,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center border border-white/15 text-white/60 transition hover:border-[#c8974a] hover:text-[#c8974a]"
+                  className="flex h-9 w-9 items-center justify-center border border-white/15 text-white/70 transition hover:border-[#c8974a] hover:text-[#c8974a]"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -76,7 +78,7 @@ export default function Footer() {
 
           {/* Quick links */}
           <div>
-            <p className="text-[13px] font-semibold tracking-[0.1em] text-white">
+            <p className="text-[14px] font-semibold tracking-[0.1em] text-white">
               QUICK LINKS
             </p>
             <ul className="mt-5 space-y-3">
@@ -84,7 +86,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-[14px] text-white/50 transition hover:text-[#c8974a]"
+                    className="text-[15px] text-white/70 transition hover:text-[#c8974a]"
                   >
                     {link.label}
                   </Link>
@@ -95,12 +97,12 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <p className="text-[13px] font-semibold tracking-[0.1em] text-white">
+            <p className="text-[14px] font-semibold tracking-[0.1em] text-white">
               SERVICES
             </p>
             <ul className="mt-5 space-y-3">
               {services.map((service) => (
-                <li key={service} className="text-[14px] text-white/50">
+                <li key={service} className="text-[15px] text-white/70">
                   {service}
                 </li>
               ))}
@@ -109,11 +111,11 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-[13px] font-semibold tracking-[0.1em] text-white">
+            <p className="text-[14px] font-semibold tracking-[0.1em] text-white">
               CONTACT US
             </p>
             <ul className="mt-5 space-y-4">
-              <li className="flex items-start gap-3 text-[14px] text-white/50">
+              <li className="flex items-start gap-3 text-[15px] text-white/70">
                 <IconPin className="mt-0.5 h-4 w-4 flex-none text-[#c8974a]" />
                 <span>
                   {SITE.addressLines.map((line, i) => (
@@ -124,7 +126,7 @@ export default function Footer() {
                   ))}
                 </span>
               </li>
-              <li className="flex items-center gap-3 text-[14px] text-white/50">
+              <li className="flex items-center gap-3 text-[15px] text-white/70">
                 <IconPhone className="h-4 w-4 flex-none text-[#c8974a]" />
                 <span>
                   Office:{" "}
@@ -138,7 +140,7 @@ export default function Footer() {
                   </a>
                 </span>
               </li>
-              <li className="flex items-center gap-3 text-[14px] text-white/50">
+              <li className="flex items-center gap-3 text-[15px] text-white/70">
                 <IconMail className="h-4 w-4 flex-none text-[#c8974a]" />
                 <a
                   href={`mailto:${SITE.email}`}
@@ -153,11 +155,11 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="text-[13px] text-white/40">
+          <p className="text-[14px] text-white/70">
             © {new Date().getFullYear()} Kalaivani Real Estate. All
             rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-[13px] text-white/40">
+          <div className="flex items-center gap-6 text-[14px] text-white/70">
             <Link href="/privacy" className="hover:text-[#c8974a]">
               Privacy Policy
             </Link>

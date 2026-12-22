@@ -15,72 +15,58 @@ const subjects = [
 
 export default function ContactFormMap() {
   const formRef = useRef<HTMLFormElement>(null);
-const [status, setStatus] = useState<
-  "idle" | "submitting" | "sent" | "error"
->("idle");
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "sent" | "error"
+  >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-const [errorMessage, setErrorMessage] = useState("");
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!formRef.current || status === "submitting") return;
 
- const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
+    setStatus("submitting");
+    setErrorMessage("");
 
-  if (!formRef.current || status === "submitting") return;
+    try {
+      const formData = new FormData(formRef.current);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(formData)),
+      });
+      const result = await response.json();
 
-  setStatus("submitting");
-  setErrorMessage("");
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Unable to send your message. Please try again."
+        );
+      }
 
-  try {
-    const formData = new FormData(formRef.current);
-
-    const payload = {
-      name: String(formData.get("name") ?? ""),
-      email: String(formData.get("email") ?? ""),
-      phone: String(formData.get("phone") ?? ""),
-      subject: String(formData.get("subject") ?? ""),
-      message: String(formData.get("message") ?? ""),
-    };
-
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-      throw new Error(
-        result.message || "Unable to send your message. Please try again."
+      setStatus("sent");
+      formRef.current.reset();
+    } catch (error) {
+      setStatus("error");
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
       );
     }
+  };
 
-    setStatus("sent");
-    formRef.current.reset();
-  } catch (error) {
-    setStatus("error");
-
-    setErrorMessage(
-      error instanceof Error
-        ? error.message
-        : "Something went wrong. Please try again."
-    );
-  }
-};
   return (
-    <section id="form" className="bg-white py-20 lg:py-28">
+    <section id="form" className="bg-white py-16 lg:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-6 lg:grid-cols-2 lg:gap-12 lg:px-12">
         {/* Form */}
         <div>
-          <p className="mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#c8974a]">
+          <p className="mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             SEND US A MESSAGE
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
             We&apos;re Here to Help
           </h2>
-          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#151a2d]/70">
+          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-[#151a2d]/75">
             Fill out the form and our team will get back to you as soon as
             possible.
           </p>
@@ -92,14 +78,14 @@ const [errorMessage, setErrorMessage] = useState("");
                 name="name"
                 required
                 placeholder="Your Name"
-                className="border border-black/10 px-4 py-3.5 text-[14px] text-[#151a2d] placeholder:text-[#151a2d]/40 focus:border-[#c8974a] focus:outline-none"
+                className="border border-black/20 px-4 py-3.5 text-[16px] text-[#151a2d] placeholder:text-[#151a2d]/60 focus:border-[#c8974a] focus:outline-none"
               />
               <input
                 type="email"
                 name="email"
                 required
                 placeholder="Your Email"
-                className="border border-black/10 px-4 py-3.5 text-[14px] text-[#151a2d] placeholder:text-[#151a2d]/40 focus:border-[#c8974a] focus:outline-none"
+                className="border border-black/20 px-4 py-3.5 text-[16px] text-[#151a2d] placeholder:text-[#151a2d]/60 focus:border-[#c8974a] focus:outline-none"
               />
             </div>
 
@@ -107,20 +93,18 @@ const [errorMessage, setErrorMessage] = useState("");
               type="tel"
               name="phone"
               placeholder="Phone Number"
-              className="w-full border border-black/10 px-4 py-3.5 text-[14px] text-[#151a2d] placeholder:text-[#151a2d]/40 focus:border-[#c8974a] focus:outline-none"
+              className="w-full border border-black/20 px-4 py-3.5 text-[16px] text-[#151a2d] placeholder:text-[#151a2d]/60 focus:border-[#c8974a] focus:outline-none"
             />
 
             <select
               name="subject"
               required
               defaultValue=""
-              className="w-full border border-black/10 px-4 py-3.5 text-[14px] text-[#151a2d]/80 focus:border-[#c8974a] focus:outline-none"
+              className="w-full border border-black/20 px-4 py-3.5 text-[16px] text-[#151a2d]/80 focus:border-[#c8974a] focus:outline-none"
             >
               <option value="" disabled>
                 Select Subject
-              </option> 
-
-              
+              </option>
               {subjects.map((s) => (
                 <option key={s} value={s}>
                   {s}
@@ -133,29 +117,29 @@ const [errorMessage, setErrorMessage] = useState("");
               required
               rows={5}
               placeholder="Your Message"
-              className="w-full resize-none border border-black/10 px-4 py-3.5 text-[14px] text-[#151a2d] placeholder:text-[#151a2d]/40 focus:border-[#c8974a] focus:outline-none"
+              className="w-full resize-none border border-black/20 px-4 py-3.5 text-[16px] text-[#151a2d] placeholder:text-[#151a2d]/60 focus:border-[#c8974a] focus:outline-none"
             />
 
-           <button
-  type="submit"
-  disabled={status === "submitting"}
-  className="inline-flex items-center gap-2 bg-[#151a2d] px-7 py-4 text-[12px] font-semibold tracking-[0.1em] text-[#c8974a] transition hover:bg-[#1f2540] disabled:opacity-60"
->
-  {status === "submitting" ? "SENDING..." : "SEND MESSAGE"}
-  <IconArrowRight className="h-4 w-4" />
-</button>
+            <button
+              type="submit"
+              disabled={status === "submitting"}
+              className="inline-flex items-center gap-2 bg-[#151a2d] px-7 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#c8974a] transition hover:bg-[#1f2540] disabled:opacity-60"
+            >
+              {status === "submitting" ? "SENDING..." : "SEND MESSAGE"}
+              <IconArrowRight className="h-4 w-4" />
+            </button>
 
-           {status === "sent" && (
-  <p role="status" className="text-[13px] text-green-700">
-    Thanks — your message has been sent. We'll be in touch soon.
-  </p>
-)}
+            {status === "sent" && (
+              <p role="status" className="text-[14px] text-green-700">
+                Thanks — your message has been sent. We&apos;ll be in touch soon.
+              </p>
+            )}
 
-{status === "error" && (
-  <p role="alert" className="text-[13px] text-red-600">
-    {errorMessage}
-  </p>
-)}
+            {status === "error" && (
+              <p role="alert" className="text-[14px] text-red-600">
+                {errorMessage}
+              </p>
+            )}
           </form>
         </div>
 
@@ -170,10 +154,10 @@ const [errorMessage, setErrorMessage] = useState("");
           />
 
           <div className="absolute bottom-4 left-4 w-60 bg-white p-4 shadow-lg">
-            <p className="text-[13px] font-semibold text-[#151a2d]">
+            <p className="text-[14px] font-semibold text-[#151a2d]">
               Kalaivani Real Estate
             </p>
-            <p className="mt-1.5 text-[12px] leading-relaxed text-[#151a2d]/60">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#151a2d]/75">
               627, Chennai Salai, Thonnaiyan kottai,
               <br />
               Krishnagiri – 635001, Tamil Nadu.
@@ -182,7 +166,7 @@ const [errorMessage, setErrorMessage] = useState("");
               href={MAPS_DIRECTIONS_HREF}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-[#c8974a] hover:underline"
+              className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.06em] text-[#8a601e] hover:underline"
             >
               GET DIRECTIONS
               <IconArrowRight className="h-3 w-3" />

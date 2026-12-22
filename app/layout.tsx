@@ -17,6 +17,11 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
 });
 
+const Other = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Kalaivani Real Estate",
   description: "Kalaivani Real Estate – plots, flats, villas and commercial properties in Krishnagiri, Tamil Nadu.",
@@ -26,6 +31,33 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

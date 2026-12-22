@@ -27,18 +27,18 @@ const steps = [
 
 export default function Process() {
   return (
-    <section className="bg-[#faf8f3] py-20 lg:py-28">
+    <section className="bg-[#faf8f3] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mx-auto max-w-xl text-center">
-          <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#c8974a]">
+          <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             <span className="h-px w-8 bg-[#c8974a]" />
             HOW IT WORKS
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
-            Our Simple 4-Step Process
+            Our Simple 4‑Step Process
           </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#151a2d]/70">
+          <p className="mt-4 text-[16px] leading-relaxed text-[#151a2d]/75">
             Whether you&apos;re building, buying, or selling — here&apos;s how
             we take you from first conversation to keys in hand.
           </p>
@@ -50,13 +50,13 @@ export default function Process() {
 
           {steps.map((step) => (
             <div key={step.number} className="relative flex flex-col items-start">
-              <span className="relative z-10 mb-6 flex h-16 w-16 items-center justify-center border border-[#c8974a]/40 bg-[#faf8f3] font-serif text-2xl text-[#c8974a]">
+              <span className="relative z-10 mb-6 flex h-16 w-16 items-center justify-center border border-[#c8974a]/40 bg-[#faf8f3] font-serif text-2xl text-[#8a601e]">
                 {step.number}
               </span>
               <h3 className="text-[17px] font-semibold tracking-[0.02em] text-[#151a2d]">
                 {step.title}
               </h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#151a2d]/70">
+              <p className="mt-2 text-[15px] leading-relaxed text-[#151a2d]/75">
                 {step.description}
               </p>
             </div>

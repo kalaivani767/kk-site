@@ -5,8 +5,8 @@ export default function ContactCTA() {
     <section className="relative overflow-hidden">
       <div className="relative min-h-[280px] w-full">
         <Image
-          src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1800&q=80"
-          alt="Warm modern interior"
+          src="/site/cta-interior.jpg"
+          alt="South Indian living room with a wooden sofa, ceiling fan, vitrified tile floor, and daylight through a grilled window"
           fill
           className="object-cover"
         />
@@ -17,7 +17,7 @@ export default function ContactCTA() {
             <h2 className="font-serif text-3xl leading-tight text-white sm:text-4xl">
               Ready to <span className="text-[#c8974a]">Get Started?</span>
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-white/70">
+            <p className="mt-4 text-[16px] leading-relaxed text-white/80">
               Connect with us today and take the first step towards your
               dream property.
             </p>
@@ -25,7 +25,7 @@ export default function ContactCTA() {
 
           <a
             href="#form"
-            className="inline-flex flex-none items-center gap-2 bg-[#c8974a] px-8 py-4 text-[12px] font-semibold tracking-[0.1em] text-[#151a2d] transition hover:bg-[#d9a95c]"
+            className="inline-flex flex-none items-center gap-2 bg-[#c8974a] px-8 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#151a2d] transition hover:bg-[#d9a95c]"
           >
             TALK TO OUR EXPERT
             <span aria-hidden>→</span>
