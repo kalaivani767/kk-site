@@ -4,7 +4,7 @@ export type Category =
   | "Commercial"
   | "Layout Marketing"
   | "Plots"
-  | "Flats"
+  | "Buildings"
   | "Residential Plots"
   | "Farm Land";
 export type Approval = "RERA" | "DTCP Approval" | "Building Approval";
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     location: "Krishnagiri",
     price: "₹2 Cr",
     image: "/projects/blue-crest-residence.jpg",
-    category: "Flats",
+    category: "Buildings",
     approvals: [],
     beds: 0,
     baths: 0,

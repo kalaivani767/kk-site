@@ -26,6 +26,11 @@ const testimonials: Testimonial[] = [
   },
 ];
 
+const happyCustomers = [
+  { name: "Muskan.S", place: "Krishnagiri" },
+  { name: "Ganeshan", place: "Krishnagiri" },
+];
+
 export default function Testimonials() {
   return (
     <section className="bg-[#151a2d] py-16 lg:py-24">
@@ -70,6 +75,26 @@ export default function Testimonials() {
             </div>
           ))}
         </div>
+
+        <h3 className="mt-14 text-center font-serif text-2xl text-white sm:text-3xl">
+          Our Happy Customers
+        </h3>
+        <ul className="mx-auto mt-6 grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
+          {happyCustomers.map((c) => (
+            <li
+              key={c.name}
+              className="flex items-center gap-3 border border-white/10 bg-white/[0.03] p-6"
+            >
+              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#c8974a] text-[16px] font-semibold text-[#151a2d]">
+                {c.name[0]}
+              </span>
+              <div>
+                <p className="text-[15px] font-semibold text-white">{c.name}</p>
+                <p className="text-[13px] text-white/70">{c.place}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

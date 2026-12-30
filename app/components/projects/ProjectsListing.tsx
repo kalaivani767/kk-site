@@ -11,7 +11,7 @@ type Filter = "All" | Category | "RERA Registered";
 
 const categories: Category[] = [
   "Apartments",
-  "Flats",
+  "Buildings",
   "Villas",
   "Commercial",
   "Plots",

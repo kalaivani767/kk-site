@@ -24,7 +24,7 @@ const Other = Playfair_Display({
 
 export const metadata: Metadata = {
   title: "Kalaivani Real Estate",
-  description: "Kalaivani Real Estate – plots, flats, villas and commercial properties in Krishnagiri, Tamil Nadu.",
+  description: "Kalaivani Real Estate – plots, buildings, villas and commercial properties in Krishnagiri, Tamil Nadu.",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
