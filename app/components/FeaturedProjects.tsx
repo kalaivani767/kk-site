@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import LoopVideo from "./LoopVideo";
 import { IconArea, IconArrowRight, IconPin } from "./Icons";
 import { projects } from "../lib/projects";
 
@@ -25,19 +26,27 @@ export default function FeaturedProjects() {
 
         {/* Cards */}
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {projects.map((project) => (
+          {projects.slice(0, 6).map((project) => (
             <div
               key={project.name}
               className="group flex flex-col overflow-hidden border border-black/5 bg-white transition-shadow hover:shadow-xl"
             >
               <div className="relative h-64 w-full overflow-hidden">
-                <Image
-                  src={project.image}
-                  alt={project.name}
-                  fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                {project.video ? (
+                  <LoopVideo
+                    src={project.video}
+                    poster={project.image}
+                    label={project.name}
+                  />
+                ) : (
+                  <Image
+                    src={project.image}
+                    alt={project.name}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
                 <span className="absolute left-4 top-4 bg-[#151a2d] px-3 py-1.5 text-[12px] font-semibold tracking-[0.06em] text-[#c8974a]">
                   {project.category.toUpperCase()}
                 </span>

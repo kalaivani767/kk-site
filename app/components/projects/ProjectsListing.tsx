@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import LoopVideo from "../LoopVideo";
 import { IconArea, IconArrowRight, IconBath, IconBed, IconPin } from "../Icons";
 import { projects, type Category, type Project, type Status } from "../../lib/projects";
 
@@ -62,7 +63,7 @@ function FilterButton({
   );
 }
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 9;
 
 export default function ProjectsListing() {
   const [activeCategory, setActiveCategory] = useState<Filter>("All");
@@ -101,13 +102,21 @@ export default function ProjectsListing() {
               className="group flex flex-col overflow-hidden border border-black/5 bg-white transition-shadow hover:shadow-xl"
             >
               <div className="relative h-64 w-full overflow-hidden">
-                <Image
-                  src={project.image}
-                  alt={project.name}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                {project.video ? (
+                  <LoopVideo
+                    src={project.video}
+                    poster={project.image}
+                    label={project.name}
+                  />
+                ) : (
+                  <Image
+                    src={project.image}
+                    alt={project.name}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
                 {project.status && (
                   <span
                     className={`absolute left-4 top-4 px-3 py-1.5 text-[12px] font-semibold tracking-[0.06em] ${
