@@ -2,55 +2,30 @@
 
 import { useRef, useState } from "react";
 import { IconArrowRight } from "./Icons";
-import { MAPS_DIRECTIONS_HREF, MAPS_EMBED_SRC } from "../../lib/site";
-
-const subjects = [
-  "General Enquiry",
-  "Buying a Property",
-  "Selling a Property",
-  "Construction Services",
-  "Interior Designing",
-  "Other",
-];
+import { ENQUIRY_SUBJECTS } from "../../lib/enquiry";
+import { MAPS_DIRECTIONS_HREF, MAPS_EMBED_SRC, SITE } from "../../lib/site";
+import { useT } from "../LanguageProvider";
 
 export default function ContactFormMap() {
+  const t = useT();
   const formRef = useRef<HTMLFormElement>(null);
-  const [status, setStatus] = useState<
-    "idle" | "submitting" | "sent" | "error"
-  >("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!formRef.current || status === "submitting") return;
-
     setStatus("submitting");
-    setErrorMessage("");
-
     try {
-      const formData = new FormData(formRef.current);
-      const response = await fetch("/api/contact", {
+      const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(formData)),
+        body: JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))),
       });
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Unable to send your message. Please try again."
-        );
-      }
-
+      if (!res.ok) throw new Error(`Enquiry failed: ${res.status}`);
       setStatus("sent");
-      formRef.current.reset();
-    } catch (error) {
+      formRef.current?.reset();
+    } catch {
+      // Keep what the visitor typed so they can try again.
       setStatus("error");
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again."
-      );
     }
   };
 
@@ -60,31 +35,34 @@ export default function ContactFormMap() {
         {/* Form */}
         <div>
           <p className="mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
-            SEND US A MESSAGE
+            {t("SEND US A MESSAGE")}
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
-            We&apos;re Here to Help
+            {t("We're Here to Help")}
           </h2>
           <p className="mt-4 max-w-md text-[16px] leading-relaxed text-[#151a2d]/75">
-            Fill out the form and our team will get back to you as soon as
-            possible.
+            {t("Fill out the form and our team will get back to you as soon as possible.")}
           </p>
 
           <form ref={formRef} onSubmit={handleSubmit} className="mt-8 space-y-4">
+            {/* Spam trap: hidden from people, filled in by bots */}
+            <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <input
                 type="text"
                 name="name"
                 required
-                placeholder="Your Name"
+                maxLength={100}
+                placeholder={t("Your Name")}
                 className="border border-black/20 px-4 py-3.5 text-[16px] text-[#151a2d] placeholder:text-[#151a2d]/60 focus:border-[#c8974a] focus:outline-none"
               />
               <input
                 type="email"
                 name="email"
                 required
-                placeholder="Your Email"
+                maxLength={200}
+                placeholder={t("Your Email")}
                 className="border border-black/20 px-4 py-3.5 text-[16px] text-[#151a2d] placeholder:text-[#151a2d]/60 focus:border-[#c8974a] focus:outline-none"
               />
             </div>
@@ -92,7 +70,8 @@ export default function ContactFormMap() {
             <input
               type="tel"
               name="phone"
-              placeholder="Phone Number"
+              maxLength={30}
+              placeholder={t("Phone Number")}
               className="w-full border border-black/20 px-4 py-3.5 text-[16px] text-[#151a2d] placeholder:text-[#151a2d]/60 focus:border-[#c8974a] focus:outline-none"
             />
 
@@ -103,11 +82,11 @@ export default function ContactFormMap() {
               className="w-full border border-black/20 px-4 py-3.5 text-[16px] text-[#151a2d]/80 focus:border-[#c8974a] focus:outline-none"
             >
               <option value="" disabled>
-                Select Subject
+                {t("Select Subject")}
               </option>
-              {subjects.map((s) => (
+              {ENQUIRY_SUBJECTS.map((s) => (
                 <option key={s} value={s}>
-                  {s}
+                  {t(s)}
                 </option>
               ))}
             </select>
@@ -116,7 +95,8 @@ export default function ContactFormMap() {
               name="message"
               required
               rows={5}
-              placeholder="Your Message"
+              maxLength={5000}
+              placeholder={t("Your Message")}
               className="w-full resize-none border border-black/20 px-4 py-3.5 text-[16px] text-[#151a2d] placeholder:text-[#151a2d]/60 focus:border-[#c8974a] focus:outline-none"
             />
 
@@ -125,19 +105,26 @@ export default function ContactFormMap() {
               disabled={status === "submitting"}
               className="inline-flex items-center gap-2 bg-[#151a2d] px-7 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#c8974a] transition hover:bg-[#1f2540] disabled:opacity-60"
             >
-              {status === "submitting" ? "SENDING..." : "SEND MESSAGE"}
+              {t(status === "submitting" ? "SENDING..." : "SEND MESSAGE")}
               <IconArrowRight className="h-4 w-4" />
             </button>
 
             {status === "sent" && (
-              <p role="status" className="text-[14px] text-green-700">
-                Thanks — your message has been sent. We&apos;ll be in touch soon.
+              <p role="status" className="text-[14px] text-[#8a601e]">
+                {t("Thanks — your message has been sent. We'll be in touch soon.")}
               </p>
             )}
 
             {status === "error" && (
-              <p role="alert" className="text-[14px] text-red-600">
-                {errorMessage}
+              <p role="alert" className="text-[14px] text-red-700">
+                {t("Sorry, your message could not be sent. Please call us or email us directly:")}{" "}
+                <a href={`tel:${SITE.officePhone.tel}`} className="font-semibold underline">
+                  {SITE.officePhone.display}
+                </a>
+                {", "}
+                <a href={`mailto:${SITE.email}`} className="break-all font-semibold underline">
+                  {SITE.email}
+                </a>
               </p>
             )}
           </form>
@@ -155,12 +142,11 @@ export default function ContactFormMap() {
 
           <div className="absolute bottom-4 left-4 w-60 bg-white p-4 shadow-lg">
             <p className="text-[14px] font-semibold text-[#151a2d]">
-              Kalaivani Real Estate
+              {t("Kalaivani Real Estate")}
             </p>
             <p className="mt-1.5 text-[13px] leading-relaxed text-[#151a2d]/75">
-              627, Chennai Salai, Thonnaiyan kottai,
-              <br />
-              Krishnagiri – 635001, Tamil Nadu.
+              <span className="block font-semibold">{t("Head Office")}</span>
+              {SITE.addressLines.map(t).join(" ")}
             </p>
             <a
               href={MAPS_DIRECTIONS_HREF}
@@ -168,7 +154,7 @@ export default function ContactFormMap() {
               rel="noopener noreferrer"
               className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.06em] text-[#8a601e] hover:underline"
             >
-              GET DIRECTIONS
+              {t("GET DIRECTIONS")}
               <IconArrowRight className="h-3 w-3" />
             </a>
           </div>

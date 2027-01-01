@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { IconArrowRight } from "./Icons";
+import { getT } from "../../lib/i18n/server";
 
-export default function ContactHero() {
+export default async function ContactHero() {
+  const t = await getT();
   return (
     <section className="relative overflow-hidden bg-[#0b0e18]">
       <Image
@@ -19,27 +21,25 @@ export default function ContactHero() {
         {/* Text column */}
         <div className="relative z-10 flex flex-col justify-center px-6 py-16 lg:px-12 lg:py-24">
           <p className="mb-4 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#c8974a]">
-            CONTACT US
+            {t("CONTACT US")}
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
 
           <h1 className="font-serif text-4xl leading-[1.15] text-white sm:text-6xl">
-            Let&apos;s Build Something
+            {t("Let's Build Something")}
             <br />
-            <span className="text-[#c8974a]">Extraordinary.</span>
+            <span className="text-[#c8974a]">{t("Extraordinary.")}</span>
           </h1>
 
           <p className="mt-6 max-w-md text-[16px] leading-relaxed text-white/80">
-            We&apos;d love to hear from you. Whether you have a question
-            about our projects, services, or anything else, our team is
-            ready to answer all your queries.
+            {t("We'd love to hear from you. Whether you have a question about our projects, services, or anything else, our team is ready to answer all your queries.")}
           </p>
 
           <a
             href="#form"
             className="mt-8 inline-flex w-fit items-center gap-2 border-b-2 border-[#c8974a] pb-1.5 text-[14px] font-semibold tracking-[0.1em] text-white transition hover:text-[#c8974a]"
           >
-            GET IN TOUCH
+            {t("GET IN TOUCH")}
             <IconArrowRight className="h-4 w-4" />
           </a>
         </div>

@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { getT } from "../../lib/i18n/server";
 
-export default function ContactCTA() {
+export default async function ContactCTA() {
+  const t = await getT();
   return (
     <section className="relative overflow-hidden">
       <div className="relative min-h-[280px] w-full">
@@ -15,11 +17,10 @@ export default function ContactCTA() {
         <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col items-start justify-center gap-8 px-6 py-16 lg:flex-row lg:items-center lg:justify-between lg:px-12">
           <div className="max-w-lg">
             <h2 className="font-serif text-3xl leading-tight text-white sm:text-4xl">
-              Ready to <span className="text-[#c8974a]">Get Started?</span>
+              {t("Ready to")}{" "}<span className="text-[#c8974a]">{t("Get Started?")}</span>
             </h2>
             <p className="mt-4 text-[16px] leading-relaxed text-white/80">
-              Connect with us today and take the first step towards your
-              dream property.
+              {t("Connect with us today and take the first step towards your dream property.")}
             </p>
           </div>
 
@@ -27,7 +28,7 @@ export default function ContactCTA() {
             href="#form"
             className="inline-flex flex-none items-center gap-2 bg-[#c8974a] px-8 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#151a2d] transition hover:bg-[#d9a95c]"
           >
-            TALK TO OUR EXPERT
+            {t("TALK TO OUR EXPERT")}
             <span aria-hidden>→</span>
           </a>
         </div>

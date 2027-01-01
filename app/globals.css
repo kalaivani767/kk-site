@@ -52,3 +52,32 @@ p {
     scroll-behavior: auto;
   }
 }
+
+/* Letter-spacing breaks up joined Indic letters, and their marks need more
+   line height than Latin text */
+html:is([lang="ta"], [lang="kn"], [lang="hi"]) body * {
+  letter-spacing: 0;
+}
+
+html:is([lang="ta"], [lang="kn"], [lang="hi"]) :is(h1, h2, h3) {
+  line-height: 1.4;
+}
+
+html:is([lang="ta"], [lang="kn"], [lang="hi"]) body {
+  overflow-wrap: break-word;
+}
+
+/* Long Tamil words overflow at the Latin heading sizes */
+html:is([lang="ta"], [lang="kn"], [lang="hi"]) :is(h1, h2) {
+  font-size: 1.6rem;
+}
+
+@media (min-width: 40rem) {
+  html:is([lang="ta"], [lang="kn"], [lang="hi"]) h1 {
+    font-size: 2.75rem;
+  }
+
+  html:is([lang="ta"], [lang="kn"], [lang="hi"]) h2 {
+    font-size: 2.4rem;
+  }
+}

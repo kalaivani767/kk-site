@@ -9,6 +9,7 @@ import {
   IconPin,
 } from "./Icons";
 import { SITE } from "../lib/site";
+import { getT } from "../lib/i18n/server";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -32,7 +33,8 @@ const services = [
   "End-to-End Solutions",
 ];
 
-export default function Footer() {
+export default async function Footer() {
+  const t = await getT();
   return (
     <footer className="bg-[#10131f]">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
@@ -57,8 +59,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/70">
-              Building trust and creating value through end-to-end real
-              estate solutions for over 1.5 years.
+              {t("Building trust and creating value through end-to-end real estate solutions for over 1.5 years.")}
             </p>
             <div className="mt-6 flex items-center gap-3">
               {socials.map(({ label, Icon, href }) => (
@@ -79,7 +80,7 @@ export default function Footer() {
           {/* Quick links */}
           <div>
             <p className="text-[14px] font-semibold tracking-[0.1em] text-white">
-              QUICK LINKS
+              {t("QUICK LINKS")}
             </p>
             <ul className="mt-5 space-y-3">
               {quickLinks.map((link) => (
@@ -88,7 +89,7 @@ export default function Footer() {
                     href={link.href}
                     className="text-[15px] text-white/70 transition hover:text-[#c8974a]"
                   >
-                    {link.label}
+                    {t(link.label)}
                   </Link>
                 </li>
               ))}
@@ -98,12 +99,12 @@ export default function Footer() {
           {/* Services */}
           <div>
             <p className="text-[14px] font-semibold tracking-[0.1em] text-white">
-              SERVICES
+              {t("SERVICES")}
             </p>
             <ul className="mt-5 space-y-3">
               {services.map((service) => (
                 <li key={service} className="text-[15px] text-white/70">
-                  {service}
+                  {t(service)}
                 </li>
               ))}
             </ul>
@@ -112,16 +113,17 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <p className="text-[14px] font-semibold tracking-[0.1em] text-white">
-              CONTACT US
+              {t("CONTACT US")}
             </p>
             <ul className="mt-5 space-y-4">
               <li className="flex items-start gap-3 text-[15px] text-white/70">
                 <IconPin className="mt-0.5 h-4 w-4 flex-none text-[#c8974a]" />
                 <span>
+                  <span className="block font-semibold text-white">{t("Head Office")}</span>
                   {SITE.addressLines.map((line, i) => (
                     <span key={line}>
                       {i > 0 && <br />}
-                      {line}
+                      {t(line)}
                     </span>
                   ))}
                 </span>
@@ -129,12 +131,12 @@ export default function Footer() {
               <li className="flex items-center gap-3 text-[15px] text-white/70">
                 <IconPhone className="h-4 w-4 flex-none text-[#c8974a]" />
                 <span>
-                  Office:{" "}
+                  {t("Office:")}{" "}
                   <a href={`tel:${SITE.officePhone.tel}`} className="hover:text-[#c8974a]">
                     {SITE.officePhone.display}
                   </a>
                   <br />
-                  Mobile:{" "}
+                  {t("Mobile:")}{" "}
                   <a href={`tel:${SITE.mobilePhone.tel}`} className="hover:text-[#c8974a]">
                     {SITE.mobilePhone.display}
                   </a>
@@ -156,15 +158,14 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-[14px] text-white/70">
-            © {new Date().getFullYear()} Kalaivani Real Estate. All
-            rights reserved.
+            © {new Date().getFullYear()}{" "}{t("Kalaivani Real Estate. All rights reserved.")}
           </p>
           <div className="flex items-center gap-6 text-[14px] text-white/70">
             <Link href="/privacy" className="hover:text-[#c8974a]">
-              Privacy Policy
+              {t("Privacy Policy")}
             </Link>
             <Link href="/terms" className="hover:text-[#c8974a]">
-              Terms of Service
+              {t("Terms of Service")}
             </Link>
           </div>
         </div>

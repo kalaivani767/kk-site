@@ -1,4 +1,5 @@
 import { IconStar } from "./Icons";
+import { getT } from "../lib/i18n/server";
 
 type Testimonial = {
   name: string;
@@ -31,25 +32,26 @@ const happyCustomers = [
   { name: "Ganeshan", place: "Krishnagiri" },
 ];
 
-export default function Testimonials() {
+export default async function Testimonials() {
+  const t = await getT();
   return (
     <section className="bg-[#151a2d] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mx-auto max-w-xl text-center">
           <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#c8974a]">
             <span className="h-px w-8 bg-[#c8974a]" />
-            CUSTOMER FEEDBACK
+            {t("CUSTOMER FEEDBACK")}
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-white sm:text-5xl">
-            What Our Clients Say
+            {t("What Our Clients Say")}
           </h2>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {testimonials.map((t) => (
+          {testimonials.map((review) => (
             <div
-              key={t.name}
+              key={review.name}
               className="flex flex-col justify-between border border-white/10 bg-white/[0.03] p-8"
             >
               <div>
@@ -59,17 +61,17 @@ export default function Testimonials() {
                   ))}
                 </div>
                 <p className="mt-5 text-[16px] leading-relaxed text-white/80">
-                  &ldquo;{t.quote}&rdquo;
+                  &ldquo;{review.quote}&rdquo;
                 </p>
               </div>
 
               <div className="mt-8 flex items-center gap-3">
                 <div className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#c8974a] text-[16px] font-semibold text-[#151a2d]">
-                  {t.name[0].toUpperCase()}
+                  {review.name[0].toUpperCase()}
                 </div>
                 <div>
-                  <p className="text-[15px] font-semibold text-white">{t.name}</p>
-                  <p className="text-[13px] text-white/70">{t.location}</p>
+                  <p className="text-[15px] font-semibold text-white">{review.name}</p>
+                  <p className="text-[13px] text-white/70">{t(review.location)}</p>
                 </div>
               </div>
             </div>
@@ -77,7 +79,7 @@ export default function Testimonials() {
         </div>
 
         <h3 className="mt-14 text-center font-serif text-2xl text-white sm:text-3xl">
-          Our Happy Customers
+          {t("Our Happy Customers")}
         </h3>
         <ul className="mx-auto mt-6 grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
           {happyCustomers.map((c) => (
@@ -90,7 +92,7 @@ export default function Testimonials() {
               </span>
               <div>
                 <p className="text-[15px] font-semibold text-white">{c.name}</p>
-                <p className="text-[13px] text-white/70">{c.place}</p>
+                <p className="text-[13px] text-white/70">{t(c.place)}</p>
               </div>
             </li>
           ))}

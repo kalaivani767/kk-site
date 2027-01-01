@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import LanguageProvider from "./components/LanguageProvider";
+import { getLang, getMessages } from "./lib/i18n/server";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -59,13 +61,19 @@ export const metadata: Metadata = {
 
 
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const lang = await getLang();
+
   return (
     <html
-      lang="en"
+      lang={lang}
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <LanguageProvider lang={lang} messages={getMessages(lang)}>
+          {children}
+        </LanguageProvider>
+      </body>
     </html>
   );
 }

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { IconArrowRight, IconPlus } from "./Icons";
 import Link from "next/link";
+import { useT } from "../LanguageProvider";
 
 type FAQ = {
   question: string;
@@ -43,6 +44,7 @@ const faqs: FAQ[] = [
 ];
 
 export default function ContactFAQ() {
+  const t = useT();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggle = (index: number) => {
@@ -55,18 +57,18 @@ export default function ContactFAQ() {
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="mb-3 flex items-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
-              FAQ&apos;S
+              {t("FAQ'S")}
               <span className="h-px w-8 bg-[#c8974a]" />
             </p>
             <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
-              Frequently Asked Questions
+              {t("Frequently Asked Questions")}
             </h2>
           </div>
           <Link
             href="/projects#faq"
             className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] text-[#151a2d] transition hover:text-[#8a601e]"
           >
-            VIEW ALL FAQ&apos;S
+            {t("VIEW ALL FAQ'S")}
             <IconArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -83,7 +85,7 @@ export default function ContactFAQ() {
                   className="flex w-full items-center justify-between gap-4 py-5 text-left"
                 >
                   <span className="text-[15px] font-medium text-[#151a2d]">
-                    {faq.question}
+                    {t(faq.question)}
                   </span>
                   <IconPlus
                     className={`h-4 w-4 flex-none text-[#c8974a] transition-transform duration-300 ${
@@ -98,7 +100,7 @@ export default function ContactFAQ() {
                 >
                   <div className="overflow-hidden">
                     <p className="text-[14px] leading-relaxed text-[#151a2d]/75">
-                      {faq.answer}
+                      {t(faq.answer)}
                     </p>
                   </div>
                 </div>

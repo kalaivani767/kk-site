@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useT } from "./LanguageProvider";
 
 /** Silent looping video that only downloads and plays while it is on screen. */
 export default function LoopVideo({
@@ -12,6 +13,7 @@ export default function LoopVideo({
   poster: string;
   label: string;
 }) {
+  const t = useT();
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
 
@@ -51,7 +53,7 @@ export default function LoopVideo({
       <button
         type="button"
         onClick={() => setPaused((p) => !p)}
-        aria-label={`${paused ? "Play" : "Pause"} video: ${label}`}
+        aria-label={`${t(paused ? "Play video" : "Pause video")}: ${label}`}
         className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#151a2d]/70 text-white transition hover:bg-[#151a2d]"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">

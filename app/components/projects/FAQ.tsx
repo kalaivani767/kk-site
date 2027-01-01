@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { IconChevronDown } from "./Icons";
+import { useT } from "../LanguageProvider";
 
 type FAQ = {
   question: string;
@@ -42,6 +43,7 @@ const faqs: FAQ[] = [
 ];
 
 export default function FAQ() {
+  const t = useT();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (index: number) => {
@@ -54,11 +56,11 @@ export default function FAQ() {
         <div className="text-center">
           <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             <span className="h-px w-8 bg-[#c8974a]" />
-            FAQ
+            {t("FAQ")}
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
-            Common Questions
+            {t("Common Questions")}
           </h2>
         </div>
 
@@ -74,7 +76,7 @@ export default function FAQ() {
                   className="flex w-full items-center justify-between gap-4 py-6 text-left"
                 >
                   <span className="text-[16px] font-medium text-[#151a2d]">
-                    {faq.question}
+                    {t(faq.question)}
                   </span>
                   <IconChevronDown
                     className={`h-5 w-5 flex-none text-[#c8974a] transition-transform duration-300 ${
@@ -89,7 +91,7 @@ export default function FAQ() {
                 >
                   <div className="overflow-hidden">
                     <p className="max-w-xl text-[15px] leading-relaxed text-[#151a2d]/75">
-                      {faq.answer}
+                      {t(faq.answer)}
                     </p>
                   </div>
                 </div>

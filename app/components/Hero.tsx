@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getT } from "../lib/i18n/server";
 
 type Feature = {
   icon: string;
@@ -13,7 +14,8 @@ const features: Feature[] = [
   { icon: "/icons/key.svg", label: ["End-to-End", "Solutions"] },
 ];
 
-export default function Hero() {
+export default async function Hero() {
+  const t = await getT();
   return (
 <section className="relative overflow-hidden bg-[#faf8f3] lg:min-h-[680px]">
       <Image
@@ -34,15 +36,13 @@ export default function Hero() {
           
 
           <h1 className="font-serif text-4xl leading-[1.1] text-[#151a2d] sm:text-6xl">
-            Your Dream Property,
+            {t("Your Dream Property,")}
             <br />
-            <span className="text-[#8a601e]">Our Commitment.</span>
+            <span className="text-[#8a601e]">{t("Our Commitment.")}</span>
           </h1>
 
           <p className="mt-6 max-w-md text-[16px] leading-relaxed text-[#151a2d]/75">
-            From finding the perfect property to complete construction and
-            interiors – we provide end-to-end real estate solutions tailored
-            to your needs.
+            {t("From finding the perfect property to complete construction and interiors – we provide end-to-end real estate solutions tailored to your needs.")}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -50,13 +50,13 @@ export default function Hero() {
               href="/projects"
               className="inline-flex items-center gap-2 bg-[#151a2d] px-7 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#c8974a] transition hover:bg-[#1f2540]"
             >
-              EXPLORE PROJECTS <span aria-hidden>→</span>
+              {t("EXPLORE PROJECTS")}{" "}<span aria-hidden>→</span>
             </Link>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 border border-[#c8974a] px-7 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#151a2d] transition hover:bg-[#c8974a]/10"
             >
-              CONTACT US <span aria-hidden>→</span>
+              {t("CONTACT US")}{" "}<span aria-hidden>→</span>
             </Link>
           </div>
 
@@ -65,9 +65,9 @@ export default function Hero() {
               <div key={f.label.join(" ")} className="flex flex-col items-start gap-1 ">
                 <Image src={f.icon} alt="" width={32} height={32} className="h-12 w-12 scale-[1.8]" />
                 <p className="text-[13px] font-medium leading-snug tracking-[0.02em] text-[#151a2d]">
-                  {f.label[0]}
+                  {t(f.label[0])}
                   <br />
-                  {f.label[1]}
+                  {t(f.label[1])}
                 </p>
               </div>
             ))}

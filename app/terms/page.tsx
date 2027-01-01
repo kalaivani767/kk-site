@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import LegalPage from "../components/LegalPage";
-import { SITE } from "../lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Kalaivani Real Estate",
@@ -47,7 +46,7 @@ export default function Page() {
         {
           heading: "Contact us",
           body: [
-            `Questions about these terms can be sent to ${SITE.email} or by calling ${SITE.officePhone.display}.`,
+            "Questions about these terms can be sent to {email} or by calling {phone}.",
           ],
         },
       ]}

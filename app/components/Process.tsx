@@ -1,3 +1,5 @@
+import { getT } from "../lib/i18n/server";
+
 const steps = [
   {
     number: "01",
@@ -25,22 +27,22 @@ const steps = [
   },
 ];
 
-export default function Process() {
+export default async function Process() {
+  const t = await getT();
   return (
     <section className="bg-[#faf8f3] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mx-auto max-w-xl text-center">
           <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             <span className="h-px w-8 bg-[#c8974a]" />
-            HOW IT WORKS
+            {t("HOW IT WORKS")}
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
-            Our Simple 4‑Step Process
+            {t("Our Simple 4‑Step Process")}
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-[#151a2d]/75">
-            Whether you&apos;re building, buying, or selling — here&apos;s how
-            we take you from first conversation to keys in hand.
+            {t("Whether you're building, buying, or selling — here's how we take you from first conversation to keys in hand.")}
           </p>
         </div>
 
@@ -54,10 +56,10 @@ export default function Process() {
                 {step.number}
               </span>
               <h3 className="text-[17px] font-semibold tracking-[0.02em] text-[#151a2d]">
-                {step.title}
+                {t(step.title)}
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-[#151a2d]/75">
-                {step.description}
+                {t(step.description)}
               </p>
             </div>
           ))}

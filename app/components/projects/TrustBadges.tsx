@@ -1,4 +1,5 @@
 import { IconBank, IconCheck, IconClock, IconDocument, IconPin, IconShield } from "./Icons";
+import { getT } from "../../lib/i18n/server";
 
 const badges = [
   {
@@ -33,7 +34,8 @@ const badges = [
   },
 ];
 
-export default function TrustBadges() {
+export default async function TrustBadges() {
+  const t = await getT();
   return (
     <section className="bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
@@ -44,10 +46,10 @@ export default function TrustBadges() {
                 <badge.icon className="h-6 w-6" />
               </span>
               <h3 className="text-[16px] font-semibold text-[#151a2d]">
-                {badge.title}
+                {t(badge.title)}
               </h3>
               <p className="text-[15px] leading-relaxed text-[#151a2d]/75">
-                {badge.description}
+                {t(badge.description)}
               </p>
             </div>
           ))}

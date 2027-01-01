@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useT } from "./LanguageProvider";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -13,6 +15,7 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -26,12 +29,12 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#faf8f3]/95 backdrop-blur-md border-b border-black/5">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-6 px-6 lg:px-10 py-4">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 xl:px-10 py-4">
 
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-3 shrink-0"
+          className="flex min-w-0 items-center gap-2.5 sm:gap-3"
           onClick={() => setOpen(false)}
         >
           <Image
@@ -39,21 +42,21 @@ export default function Navbar() {
             alt="Kalaivani Real Estate"
             width={52}
             height={52}
-            className="h-12 w-12 object-contain"
+            className="h-12 w-12 shrink-0 object-contain"
             priority
           />
           <div className="leading-tight">
             <p className="text-[15px] font-bold tracking-[0.15em] text-[#151a2d]">
               KALAIVANI
             </p>
-            <p className="text-[10px] font-semibold tracking-[0.22em] text-[#8a601e]">
-              REAL ESTATE
+            <p className="text-[10px] font-semibold tracking-[0.08em] text-[#8a601e] sm:whitespace-nowrap sm:tracking-[0.12em]">
+              REAL ESTATE PVT LTD COMPANY
             </p>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-9">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
 
@@ -62,7 +65,7 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 className={`
-                  group relative text-[14px] tracking-[0.12em]
+                  group relative whitespace-nowrap text-[14px] tracking-[0.08em] xl:tracking-[0.12em]
                   font-medium 
                   transition-colors duration-300
                   ${
@@ -72,7 +75,7 @@ export default function Navbar() {
                   }
                 `}
               >
-                {link.label.toUpperCase()}
+                {t(link.label).toUpperCase()}
 
                 {/* Animated underline */}
                 <span
@@ -92,12 +95,12 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-1 shrink-0 sm:gap-4">
         {/* CTA */}
         <Link
           href="/contact#form"
           className="
-            group hidden md:inline-flex items-center gap-3
+            group hidden whitespace-nowrap md:inline-flex lg:hidden xl:inline-flex items-center gap-3
             bg-[#151a2d] text-[#c8974a]
             text-[14px] font-medium tracking-[0.1em]
             px-6 py-3
@@ -107,7 +110,7 @@ export default function Navbar() {
             shrink-0
           "
         >
-          ENQUIRE NOW
+          {t("ENQUIRE NOW")}
 
           <span
             className="
@@ -120,12 +123,14 @@ export default function Navbar() {
           </span>
         </Link>
 
+        <LanguageSwitcher />
+
         {/* Mobile Toggle */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           className="lg:hidden p-2 text-[#151a2d]"
-          aria-label="Toggle menu"
+          aria-label={t("Toggle menu")}
           aria-expanded={open}
         >
           <svg
@@ -188,7 +193,7 @@ export default function Navbar() {
                   }
                 `}
               >
-                {link.label.toUpperCase()}
+                {t(link.label).toUpperCase()}
 
                 {active && (
                   <span className="absolute -bottom-2 left-0 w-full h-[1px] bg-[#c8974a]" />
@@ -209,7 +214,7 @@ export default function Navbar() {
               hover:bg-[#1f2540]
             "
           >
-            ENQUIRE NOW
+            {t("ENQUIRE NOW")}
             <span>→</span>
           </Link>
         </nav>

@@ -1,11 +1,12 @@
 import { SITE } from "../../lib/site";
 import { IconClock, IconMail, IconPhone, IconPin } from "./Icons";
+import { getT } from "../../lib/i18n/server";
 
 const items = [
   {
     icon: IconPin,
-    title: "Our Office",
-    lines: ["627, Chennai Salai, Thonnaiyan kottai,", "Krishnagiri Town, Krishnagiri Taluk & District,", "Tamil Nadu – 635001."],
+    title: "Head Office",
+    lines: SITE.addressLines,
   },
   {
     icon: IconPhone,
@@ -24,7 +25,8 @@ const items = [
   },
 ];
 
-export default function ContactInfoBar() {
+export default async function ContactInfoBar() {
+  const t = await getT();
   return (
     <section className="relative z-10 bg-[#faf8f3] px-6 lg:px-12">
       <div className="mx-auto -mt-10 max-w-7xl border border-black/5 bg-white px-5 py-10 sm:px-8 shadow-sm sm:-mt-14 lg:px-12">
@@ -41,12 +43,12 @@ export default function ContactInfoBar() {
               </span>
               <div className="min-w-0">
                 <p className="text-[16px] font-semibold text-[#151a2d]">
-                  {item.title}
+                  {t(item.title)}
                 </p>
                 <div className="mt-1.5 space-y-0.5">
                   {item.lines.map((line) => (
                     <p key={line} className="break-words text-[14px] leading-relaxed text-[#151a2d]/75">
-                      {line}
+                      {t(line)}
                     </p>
                   ))}
                 </div>

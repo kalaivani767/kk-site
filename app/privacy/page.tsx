@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import LegalPage from "../components/LegalPage";
-import { SITE } from "../lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Kalaivani Real Estate",
@@ -41,13 +40,13 @@ export default function Page() {
         {
           heading: "Your choices",
           body: [
-            `You may ask us to update or delete your information at any time by writing to ${SITE.email}.`,
+            "You may ask us to update or delete your information at any time by writing to {email}.",
           ],
         },
         {
           heading: "Contact us",
           body: [
-            `${SITE.fullName}, ${SITE.addressLines.join(" ")} Phone: ${SITE.officePhone.display}. Email: ${SITE.email}.`,
+            "Kalaivani Real Estate, Head Office: {address} Phone: {phone}. Email: {email}.",
           ],
         },
       ]}

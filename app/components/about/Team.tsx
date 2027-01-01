@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useT } from "../LanguageProvider";
 
 type TeamMember = {
   name: string;
@@ -20,6 +21,7 @@ const PAGE_SIZE = 4;
 const pageCount = Math.ceil(team.length / PAGE_SIZE);
 
 export default function Team() {
+  const t = useT();
   const [page, setPage] = useState(0);
   const visible = team.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
 
@@ -29,11 +31,11 @@ export default function Team() {
         <div className="mx-auto max-w-xl text-center">
           <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             <span className="h-px w-8 bg-[#c8974a]" />
-            OUR TEAM
+            {t("OUR TEAM")}
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
-            Meet Our Team
+            {t("Meet Our Team")}
           </h2>
         </div>
 
@@ -53,7 +55,7 @@ export default function Team() {
                 <p className="text-[16px] font-semibold text-[#151a2d]">
                   {member.name}
                 </p>
-                <p className="text-[14px] text-[#151a2d]/75">{member.role}</p>
+                <p className="text-[14px] text-[#151a2d]/75">{t(member.role)}</p>
               </div>
             </div>
           ))}

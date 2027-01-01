@@ -1,4 +1,5 @@
 import { IconCheck, IconLeaf, IconShield, IconUsers } from "./Icons";
+import { getT } from "../../lib/i18n/server";
 
 const values = [
   {
@@ -23,18 +24,19 @@ const values = [
   },
 ];
 
-export default function OurValues() {
+export default async function OurValues() {
+  const t = await getT();
   return (
     <section className="bg-[#faf8f3] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mx-auto max-w-xl text-center">
           <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             <span className="h-px w-8 bg-[#c8974a]" />
-            OUR VALUES
+            {t("OUR VALUES")}
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
-            The Principles That Guide Us
+            {t("The Principles That Guide Us")}
           </h2>
         </div>
 
@@ -45,10 +47,10 @@ export default function OurValues() {
                 <value.icon className="h-7 w-7" />
               </span>
               <h3 className="mt-5 text-[16px] font-semibold text-[#151a2d]">
-                {value.title}
+                {t(value.title)}
               </h3>
               <p className="mt-2 max-w-[200px] text-[15px] leading-relaxed text-[#151a2d]/75">
-                {value.description}
+                {t(value.description)}
               </p>
             </div>
           ))}

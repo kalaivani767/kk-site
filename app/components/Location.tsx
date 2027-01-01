@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { IconArrowRight, IconMail, IconPhone, IconPin } from "./Icons";
 import { MAPS_DIRECTIONS_HREF, MAPS_EMBED_SRC, SITE } from "../lib/site";
+import { getT } from "../lib/i18n/server";
 
 const photos = [
   {
@@ -14,18 +15,19 @@ const photos = [
   },
 ];
 
-export default function Location() {
+export default async function Location() {
+  const t = await getT();
   return (
     <section className="bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mx-auto max-w-xl text-center">
           <p className="mb-3 flex items-center justify-center gap-3 text-[13px] font-medium tracking-[0.15em] text-[#8a601e]">
             <span className="h-px w-8 bg-[#c8974a]" />
-            OUR LOCATION
+            {t("OUR LOCATION")}
             <span className="h-px w-8 bg-[#c8974a]" />
           </p>
           <h2 className="font-serif text-4xl leading-tight text-[#151a2d] sm:text-5xl">
-            Visit Our Office
+            {t("Visit Our Head Office")}
           </h2>
         </div>
 
@@ -46,10 +48,11 @@ export default function Location() {
               <li className="flex items-start gap-3">
                 <IconPin className="mt-0.5 h-5 w-5 flex-none text-[#c8974a]" />
                 <span>
+                  <span className="block font-semibold text-[#151a2d]">{t("Head Office")}</span>
                   {SITE.addressLines.map((line, i) => (
                     <span key={line}>
                       {i > 0 && <br />}
-                      {line}
+                      {t(line)}
                     </span>
                   ))}
                 </span>
@@ -57,12 +60,12 @@ export default function Location() {
               <li className="flex items-start gap-3">
                 <IconPhone className="mt-0.5 h-5 w-5 flex-none text-[#c8974a]" />
                 <span>
-                  Office:{" "}
+                  {t("Office:")}{" "}
                   <a href={`tel:${SITE.officePhone.tel}`} className="hover:text-[#8a601e]">
                     {SITE.officePhone.display}
                   </a>
                   <br />
-                  Mobile:{" "}
+                  {t("Mobile:")}{" "}
                   <a href={`tel:${SITE.mobilePhone.tel}`} className="hover:text-[#8a601e]">
                     {SITE.mobilePhone.display}
                   </a>
@@ -83,13 +86,13 @@ export default function Location() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#151a2d] px-7 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#c8974a] transition hover:bg-[#1f2540]"
               >
-                GET DIRECTIONS <IconArrowRight className="h-4 w-4" />
+                {t("GET DIRECTIONS")}{" "}<IconArrowRight className="h-4 w-4" />
               </a>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 border border-[#c8974a] px-7 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#151a2d] transition hover:bg-[#c8974a]/10"
               >
-                CONTACT US
+                {t("CONTACT US")}
               </Link>
             </div>
           </div>

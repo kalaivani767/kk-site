@@ -6,6 +6,7 @@ import Link from "next/link";
 import LoopVideo from "../LoopVideo";
 import { IconArea, IconArrowRight, IconBath, IconBed, IconPin } from "../Icons";
 import { projects, type Category, type Project, type Status } from "../../lib/projects";
+import { useT } from "../LanguageProvider";
 
 type Filter = "All" | Category | "RERA Registered";
 
@@ -47,6 +48,7 @@ function FilterButton({
   active: boolean;
   onClick: () => void;
 }) {
+  const t = useT();
   return (
     <button
       type="button"
@@ -58,7 +60,7 @@ function FilterButton({
           : "border border-[#151a2d]/15 text-[#151a2d]/75 hover:border-[#151a2d]/40"
       }`}
     >
-      {label.toUpperCase()}
+      {t(label).toUpperCase()}
     </button>
   );
 }
@@ -66,6 +68,7 @@ function FilterButton({
 const PAGE_SIZE = 9;
 
 export default function ProjectsListing() {
+  const t = useT();
   const [activeCategory, setActiveCategory] = useState<Filter>("All");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -106,7 +109,7 @@ export default function ProjectsListing() {
                   <LoopVideo
                     src={project.video}
                     poster={project.image}
-                    label={project.name}
+                    label={t(project.name)}
                   />
                 ) : (
                   <Image
@@ -123,24 +126,24 @@ export default function ProjectsListing() {
                       statusStyles[project.status]
                     }`}
                   >
-                    {project.status.toUpperCase()}
+                    {t(project.status).toUpperCase()}
                   </span>
                 )}
                 <span className="absolute right-4 top-4 bg-white/90 px-3 py-1.5 text-[12px] font-semibold tracking-[0.06em] text-[#151a2d]">
-                  {project.category.toUpperCase()}
+                  {t(project.category).toUpperCase()}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col items-start p-6">
                 <p className="flex items-center gap-1.5 text-[13px] font-medium tracking-[0.04em] text-[#151a2d]/75">
                   <IconPin className="h-3.5 w-3.5 text-[#c8974a]" />
-                  {project.location}
+                  {t(project.location)}
                 </p>
                 <h3 className="mt-2 font-serif text-2xl text-[#151a2d]">
-                  {project.name}
+                  {t(project.name)}
                 </h3>
                 <p className="mt-1 text-[16px] font-semibold text-[#8a601e]">
-                  {project.price}
+                  {t(project.price)}
                 </p>
 
                 {project.area && (
@@ -156,7 +159,7 @@ export default function ProjectsListing() {
                     </span>
                   )}
                   <span className="flex items-center gap-1.5">
-                    <IconArea className="h-4 w-4" /> {project.area}
+                    <IconArea className="h-4 w-4" /> {t(project.area)}
                   </span>
                 </div>
                 )}
@@ -168,7 +171,7 @@ export default function ProjectsListing() {
                         key={approval}
                         className="border border-[#c8974a]/40 px-2.5 py-1 text-[12px] font-semibold tracking-[0.06em] text-[#8a601e]"
                       >
-                        {approval.toUpperCase()}
+                        {t(approval).toUpperCase()}
                       </span>
                     ))}
                   </div>
@@ -178,7 +181,7 @@ export default function ProjectsListing() {
                   href="/contact#form"
                   className="mt-auto inline-flex pt-6 items-center gap-2 text-[13px] font-semibold tracking-[0.08em] text-[#151a2d] transition group-hover:text-[#8a601e]"
                 >
-                  ENQUIRE NOW
+                  {t("ENQUIRE NOW")}
                   <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -194,7 +197,7 @@ export default function ProjectsListing() {
               onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
               className="inline-flex items-center gap-2 border border-[#151a2d] px-8 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#151a2d] transition hover:bg-[#151a2d] hover:text-[#c8974a]"
             >
-              LOAD MORE PROJECTS
+              {t("LOAD MORE PROJECTS")}
               <IconArrowRight className="h-4 w-4" />
             </button>
           </div>
@@ -204,11 +207,10 @@ export default function ProjectsListing() {
         <div className="mt-10 flex flex-col items-start justify-between gap-6 bg-[#151a2d] p-8 sm:p-10 lg:flex-row lg:items-center">
           <div>
             <h3 className="font-serif text-2xl text-white sm:text-3xl">
-              Looking for something else?
+              {t("Looking for something else?")}
             </h3>
             <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-white/80">
-              Tell us your budget, preferred location and property type, and our
-              team will help you find the right match.
+              {t("Tell us your budget, preferred location and property type, and our team will help you find the right match.")}
             </p>
             {unlistedCategories.length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-2">
@@ -218,7 +220,7 @@ export default function ProjectsListing() {
                       href="/contact#form"
                       className="inline-block border border-white/25 px-4 py-2 text-[13px] font-medium text-white transition hover:border-[#c8974a] hover:text-[#c8974a]"
                     >
-                      {category}
+                      {t(category)}
                     </Link>
                   </li>
                 ))}
@@ -229,7 +231,7 @@ export default function ProjectsListing() {
             href="/contact#form"
             className="inline-flex flex-none items-center gap-2 bg-[#c8974a] px-8 py-4 text-[13px] font-semibold tracking-[0.1em] text-[#151a2d] transition hover:bg-[#d9a95c]"
           >
-            TELL US MORE
+            {t("TELL US MORE")}
             <IconArrowRight className="h-4 w-4" />
           </Link>
         </div>
